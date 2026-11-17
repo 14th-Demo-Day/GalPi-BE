@@ -11,7 +11,7 @@ RUN chmod +x gradlew
 RUN ./gradlew dependencies --no-daemon || true
 
 # 소스 복사 후 실행 가능한 .jar 파일로 빌드
-COPY . .
+COPY src src
 RUN ./gradlew clean bootJar --no-daemon
 
 # ===== 2) RUNTIME STAGE =====
