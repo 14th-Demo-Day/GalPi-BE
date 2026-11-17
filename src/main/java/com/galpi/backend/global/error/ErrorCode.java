@@ -28,6 +28,10 @@ public enum ErrorCode {
     DUPLICATE_LOGIN_ID(HttpStatus.CONFLICT, "이미 사용 중인 아이디입니다."),
     INVALID_PASSWORD_FORMAT(HttpStatus.BAD_REQUEST, "영문, 숫자, 특수문자 중 2가지 이상을 포함한 5~20자여야 합니다."),
 
+    // 책
+    INVALID_TITLE_LENGTH(HttpStatus.BAD_REQUEST, "책 이름은 1~12자로 입력해주세요."),
+    INVALID_DATE_RANGE(HttpStatus.BAD_REQUEST, "종료일은 시작일보다 빠를 수 없습니다."),
+
     // 명세에 없는 프레임워크 상황용 (B와 확인 필요)
     RESOURCE_NOT_FOUND(HttpStatus.NOT_FOUND, "요청한 주소를 찾을 수 없습니다."),
     METHOD_NOT_ALLOWED(HttpStatus.METHOD_NOT_ALLOWED, "지원하지 않는 요청 방식입니다.");
