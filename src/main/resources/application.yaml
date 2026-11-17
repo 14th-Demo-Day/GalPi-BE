@@ -1,6 +1,0 @@
-spring:
-  application:
-    name: galpi-backend
-
-  profiles:
-    active: dev

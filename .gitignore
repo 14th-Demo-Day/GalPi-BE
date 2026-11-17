@@ -36,9 +36,10 @@ out/
 ### VS Code ###
 .vscode/
 
+### GalPi ###
+uploads/
+.env
+.env.prod
 
 # Docker Volume
 _vol/
-
-.env
-.env.prod
