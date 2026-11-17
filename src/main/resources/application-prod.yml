@@ -11,8 +11,16 @@ spring:
   jpa:
     hibernate:
       ddl-auto: ${JPA_DDL_AUTO:validate}
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: Asia/Seoul
 
 galpi:
   jwt:
     # 32바이트(영문 32자) 이상
     secret: ${JWT_SECRET}
+
+management:
+  endpoints.web.exposure.include: health
+  endpoint.health.show-details: never

@@ -39,3 +39,7 @@ out/
 ### GalPi ###
 uploads/
 .env
+.env.prod
+
+# Docker Volume
+_vol/
