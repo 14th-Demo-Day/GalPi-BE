@@ -8,8 +8,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.HttpHeaders;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import org.springframework.test.web.servlet.request.AbstractMockHttpServletRequestBuilder;
 import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -18,8 +19,12 @@ import tools.jackson.databind.json.JsonMapper;
  */
 @SpringBootTest
 @AutoConfigureMockMvc
+@TestPropertySource(properties = ApiTestSupport.TEST_UPLOAD_DIR_PROPERTY)
 @Transactional
 public abstract class ApiTestSupport {
+
+    /** 테스트 업로드 파일은 build 폴더 안에 둔다 (gradle clean으로 정리) */
+    public static final String TEST_UPLOAD_DIR_PROPERTY = "galpi.file.upload-dir=build/test-uploads";
 
     @Autowired
     protected MockMvc mockMvc;
@@ -41,7 +46,7 @@ public abstract class ApiTestSupport {
     }
 
     /** 요청에 해당 사용자의 Bearer 토큰을 붙인다. */
-    protected MockHttpServletRequestBuilder as(User user, MockHttpServletRequestBuilder request) {
+    protected <B extends AbstractMockHttpServletRequestBuilder<B>> B as(User user, B request) {
         return request.header(HttpHeaders.AUTHORIZATION, "Bearer " + jwtProvider.createAccessToken(user.getId()));
     }
 

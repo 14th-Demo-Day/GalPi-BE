@@ -32,6 +32,11 @@ public enum ErrorCode {
     INVALID_TITLE_LENGTH(HttpStatus.BAD_REQUEST, "책 이름은 1~12자로 입력해주세요."),
     INVALID_DATE_RANGE(HttpStatus.BAD_REQUEST, "종료일은 시작일보다 빠를 수 없습니다."),
 
+    // 첨부
+    FILE_TOO_LARGE(HttpStatus.CONTENT_TOO_LARGE, "파일은 10MB까지 올릴 수 있습니다."),
+    UNSUPPORTED_FILE_TYPE(HttpStatus.BAD_REQUEST, "jpg, jpeg, png, pdf, docx, pptx, xlsx, hwp 파일만 올릴 수 있습니다."),
+    ATTACHMENT_LIMIT_EXCEEDED(HttpStatus.BAD_REQUEST, "속지 하나에 첨부는 10개까지 올릴 수 있습니다."),
+
     // 명세에 없는 프레임워크 상황용 (B와 확인 필요)
     RESOURCE_NOT_FOUND(HttpStatus.NOT_FOUND, "요청한 주소를 찾을 수 없습니다."),
     METHOD_NOT_ALLOWED(HttpStatus.METHOD_NOT_ALLOWED, "지원하지 않는 요청 방식입니다.");

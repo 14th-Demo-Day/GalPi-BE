@@ -99,6 +99,13 @@ class GlobalExceptionHandlerTest {
     }
 
     @Test
+    void 업로드_용량_설정을_넘으면_413_FILE_TOO_LARGE() throws Exception {
+        mockMvc.perform(get("/test/too-large"))
+                .andExpect(status().isContentTooLarge())
+                .andExpect(jsonPath("$.code").value("FILE_TOO_LARGE"));
+    }
+
+    @Test
     void 없는_주소는_404_공통_응답이다() throws Exception {
         mockMvc.perform(get("/test/nowhere"))
                 .andExpect(status().isNotFound())
@@ -135,6 +142,11 @@ class GlobalExceptionHandlerTest {
         @GetMapping("/test/param")
         ApiResponse<Integer> param(@RequestParam int year) {
             return ApiResponse.ok(year);
+        }
+
+        @GetMapping("/test/too-large")
+        ApiResponse<Void> tooLarge() {
+            throw new org.springframework.web.multipart.MaxUploadSizeExceededException(10L * 1024 * 1024);
         }
 
         @GetMapping("/test/unexpected")
