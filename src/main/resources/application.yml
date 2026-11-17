@@ -8,8 +8,20 @@ spring:
     properties:
       hibernate:
         default_batch_fetch_size: 100
+  servlet:
+    multipart:
+      # 첨부 1개당 최대 10MB. 요청 전체는 폼 부가 정보를 고려해 약간 여유를 둔다
+      max-file-size: 10MB
+      max-request-size: 11MB
+
+server:
+  tomcat:
+    # 용량 초과 요청도 끝까지 읽어서 연결이 끊기지 않고 413 응답이 가게 한다
+    max-swallow-size: 20MB
 
 galpi:
+  file:
+    upload-dir: ${FILE_UPLOAD_DIR:uploads}
   jwt:
     # secret은 프로필별 파일(local: 개발용 기본값, prod: 환경변수)에서 지정
     access-token-expiration: 24h

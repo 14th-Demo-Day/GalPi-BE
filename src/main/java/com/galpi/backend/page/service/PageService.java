@@ -5,6 +5,7 @@ import com.galpi.backend.attachment.repository.AttachmentRepository;
 import com.galpi.backend.book.entity.Book;
 import com.galpi.backend.book.service.BookDeleter;
 import com.galpi.backend.book.service.BookFinder;
+import com.galpi.backend.global.file.FileCleaner;
 import com.galpi.backend.page.dto.PageCreateResponse;
 import com.galpi.backend.page.dto.PageDeleteResponse;
 import com.galpi.backend.page.dto.PageDetailResponse;
@@ -29,6 +30,7 @@ public class PageService {
     private final BookFinder bookFinder;
     private final BookDeleter bookDeleter;
     private final PageNumberPolicy pageNumberPolicy;
+    private final FileCleaner fileCleaner;
 
     /** 1.3.1 속지 조회 */
     public PageDetailResponse getPage(Long userId, Long pageId) {
@@ -46,16 +48,17 @@ public class PageService {
     }
 
     /**
-     * 1.3.7 속지 삭제. 첨부도 함께 삭제하고, 책의 마지막 속지였다면 책도 삭제한다.
-     * TODO(6단계): 첨부 파일(디스크·S3) 삭제 연결
+     * 1.3.7 속지 삭제. 첨부도 함께 삭제하고(파일은 DB 커밋 후), 책의 마지막 속지였다면 책도 삭제한다.
      */
     @Transactional
     public PageDeleteResponse deletePage(Long userId, Long pageId) {
         BookPage page = pageFinder.getOwnedPage(userId, pageId);
         Long bookId = page.getBook().getId();
 
+        List<String> fileKeys = attachmentRepository.findFileUrlsByPageId(pageId);
         attachmentRepository.deleteAllByPageId(pageId);
         bookPageRepository.deleteByIdInBulk(pageId);
+        fileCleaner.deleteAfterCommit(fileKeys);
 
         if (bookPageRepository.countByBookId(bookId) == 0) {
             bookDeleter.deleteBooks(List.of(bookId));
