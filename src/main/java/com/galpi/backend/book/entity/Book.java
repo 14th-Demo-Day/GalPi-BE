@@ -1,6 +1,8 @@
 package com.galpi.backend.book.entity;
 
 import com.galpi.backend.global.common.BaseTimeEntity;
+import com.galpi.backend.global.error.BusinessException;
+import com.galpi.backend.global.error.ErrorCode;
 import com.galpi.backend.user.entity.User;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -53,6 +55,8 @@ public class Book extends BaseTimeEntity {
     private LocalDate endDate;
 
     private Book(User user, String title, Category category, LocalDate startDate, LocalDate endDate) {
+        validateTitle(title);
+        validatePeriod(startDate, endDate);
         this.user = user;
         this.title = title;
         this.category = category;
@@ -64,11 +68,31 @@ public class Book extends BaseTimeEntity {
         return new Book(user, title, category, startDate, endDate);
     }
 
+    /** 4개 값을 모두 받아 덮어쓴다. endDate가 null이면 종료일 없음. */
     public void update(String title, Category category, LocalDate startDate, LocalDate endDate) {
+        validateTitle(title);
+        validatePeriod(startDate, endDate);
         this.title = title;
         this.category = category;
         this.startDate = startDate;
         this.endDate = endDate;
+    }
+
+    /** 빈 값(공백만 포함) 또는 공백 포함 12자 초과면 400 INVALID_TITLE_LENGTH */
+    private static void validateTitle(String title) {
+        if (title == null || title.isBlank() || title.codePointCount(0, title.length()) > TITLE_MAX_LENGTH) {
+            throw new BusinessException(ErrorCode.INVALID_TITLE_LENGTH);
+        }
+    }
+
+    /** 종료일이 시작일보다 빠르면 400 INVALID_DATE_RANGE (같은 날은 허용) */
+    private static void validatePeriod(LocalDate startDate, LocalDate endDate) {
+        if (startDate == null) {
+            throw new BusinessException(ErrorCode.INVALID_INPUT, "startDate: 필수 값입니다.");
+        }
+        if (endDate != null && endDate.isBefore(startDate)) {
+            throw new BusinessException(ErrorCode.INVALID_DATE_RANGE);
+        }
     }
 
     public boolean isOwnedBy(Long userId) {
