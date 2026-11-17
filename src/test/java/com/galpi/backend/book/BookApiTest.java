@@ -14,6 +14,7 @@ import com.galpi.backend.attachment.entity.Attachment;
 import com.galpi.backend.attachment.repository.AttachmentRepository;
 import com.galpi.backend.book.entity.Book;
 import com.galpi.backend.book.entity.Category;
+import com.galpi.backend.book.entity.CoverColor;
 import com.galpi.backend.book.repository.BookRepository;
 import com.galpi.backend.page.entity.BookPage;
 import com.galpi.backend.page.entity.PageType;
@@ -66,6 +67,31 @@ class BookApiTest extends ApiTestSupport {
         BookPage firstPage = bookPageRepository.findById(firstPageId).orElseThrow();
         assertThat(firstPage.getPageNo()).isEqualTo(1);
         assertThat(firstPage.getPageType()).isEqualTo(PageType.INSIGHT);
+
+        long bookId = jsonMapper.readTree(body).get("data").get("bookId").asLong();
+        assertThat(bookRepository.findById(bookId).orElseThrow().getCoverColor()).isNotNull();
+    }
+
+    @Test
+    void 책장_목록에_저장된_표지_색이_내려간다() throws Exception {
+        bookRepository.save(Book.create(me, "책", Category.CLUB, LocalDate.of(2026, 9, 1), null, CoverColor.CREAM));
+
+        mockMvc.perform(as(me, get("/api/books")))
+                .andExpect(jsonPath("$.data[0].coverColor").value("CREAM"));
+    }
+
+    @Test
+    void 책_정보를_수정해도_표지_색은_그대로다() throws Exception {
+        Book book = bookRepository.save(
+                Book.create(me, "책", Category.CLUB, LocalDate.of(2026, 9, 1), null, CoverColor.SAGE));
+
+        mockMvc.perform(as(me, patch("/api/books/{bookId}", book.getId()))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(Map.of("title", "바뀐 책", "startDate", "2026-10-01", "category", "STUDY"))))
+                .andExpect(status().isOk());
+
+        flushAndClear();
+        assertThat(bookRepository.findById(book.getId()).orElseThrow().getCoverColor()).isEqualTo(CoverColor.SAGE);
     }
 
     @Test
