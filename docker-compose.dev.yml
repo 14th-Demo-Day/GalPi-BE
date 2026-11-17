@@ -1,0 +1,19 @@
+services:
+  galpi-mysql:
+    image: mysql:8.0.43
+    container_name: galpi-mysql-dev
+    environment:
+      MYSQL_ROOT_PASSWORD: galpi_root
+      MYSQL_DATABASE: galpi_db
+      MYSQL_USER: galpi
+      MYSQL_PASSWORD: galpi!
+      TZ: Asia/Seoul
+    command: [
+      "--default-authentication-plugin=caching_sha2_password",
+      "--character-set-server=utf8mb4",
+      "--collation-server=utf8mb4_unicode_ci"
+    ]
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./_vol/mysql:/var/lib/mysql

@@ -1,3 +1,6 @@
 spring:
   application:
-    name: backend
+    name: galpi-backend
+
+  profiles:
+    active: dev
