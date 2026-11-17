@@ -13,6 +13,8 @@ public interface BookRepository extends JpaRepository<Book, Long> {
 
     List<Book> findAllByUserId(Long userId);
 
+    boolean existsByUserId(Long userId);
+
     /** 로드맵용: 로드맵에 표시되는 분야(ETC 제외)의 책 중 시작일이 to 이전인 책. 종료 쪽 겹침은 서비스에서 거른다. */
     @Query("select b from Book b where b.user.id = :userId "
             + "and b.category <> com.galpi.backend.book.entity.Category.ETC and b.startDate <= :to")

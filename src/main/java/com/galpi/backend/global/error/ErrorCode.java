@@ -27,6 +27,8 @@ public enum ErrorCode {
     LOGIN_FAILED(HttpStatus.UNAUTHORIZED, "아이디 또는 비밀번호를 확인해주세요."),
     DUPLICATE_LOGIN_ID(HttpStatus.CONFLICT, "이미 사용 중인 아이디입니다."),
     INVALID_PASSWORD_FORMAT(HttpStatus.BAD_REQUEST, "영문, 숫자, 특수문자 중 2가지 이상을 포함한 5~20자여야 합니다."),
+    WRONG_CURRENT_PASSWORD(HttpStatus.BAD_REQUEST, "현재 비밀번호가 맞지 않아요. 다시 확인해주세요."),
+    PASSWORD_CONFIRM_MISMATCH(HttpStatus.BAD_REQUEST, "새 비밀번호와 일치하지 않아요. 다시 입력해주세요."),
 
     // 책
     INVALID_TITLE_LENGTH(HttpStatus.BAD_REQUEST, "책 이름은 1~12자로 입력해주세요."),
