@@ -11,3 +11,8 @@ spring:
   jpa:
     hibernate:
       ddl-auto: ${JPA_DDL_AUTO:validate}
+
+galpi:
+  jwt:
+    # 32바이트(영문 32자) 이상
+    secret: ${JWT_SECRET}
