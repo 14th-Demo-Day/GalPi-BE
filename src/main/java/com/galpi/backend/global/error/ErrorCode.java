@@ -39,6 +39,13 @@ public enum ErrorCode {
     UNSUPPORTED_FILE_TYPE(HttpStatus.BAD_REQUEST, "jpg, jpeg, png, pdf, docx, pptx, xlsx, hwp 파일만 올릴 수 있습니다."),
     ATTACHMENT_LIMIT_EXCEEDED(HttpStatus.BAD_REQUEST, "속지 하나에 첨부는 10개까지 올릴 수 있습니다."),
 
+    // 내보내기
+    EXPORT_NOT_FOUND(HttpStatus.NOT_FOUND, "내보내기 요청을 찾을 수 없습니다."),
+    INVALID_EXPORT_SCOPE(HttpStatus.BAD_REQUEST, "내보낼 속지를 선택해주세요."),
+    EXPORT_NOT_CANCELABLE(HttpStatus.CONFLICT, "이미 끝난 내보내기는 취소할 수 없습니다."),
+    EXPORT_NOT_RETRYABLE(HttpStatus.CONFLICT, "실패하거나 취소한 내보내기만 다시 시도할 수 있습니다."),
+    EXPORT_NOT_READY(HttpStatus.CONFLICT, "파일이 아직 준비되지 않았습니다."),
+
     // 명세에 없는 프레임워크 상황용 (B와 확인 필요)
     RESOURCE_NOT_FOUND(HttpStatus.NOT_FOUND, "요청한 주소를 찾을 수 없습니다."),
     METHOD_NOT_ALLOWED(HttpStatus.METHOD_NOT_ALLOWED, "지원하지 않는 요청 방식입니다.");
