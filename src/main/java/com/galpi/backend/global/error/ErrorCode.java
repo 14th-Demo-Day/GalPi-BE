@@ -46,6 +46,15 @@ public enum ErrorCode {
     EXPORT_NOT_RETRYABLE(HttpStatus.CONFLICT, "실패하거나 취소한 내보내기만 다시 시도할 수 있습니다."),
     EXPORT_NOT_READY(HttpStatus.CONFLICT, "파일이 아직 준비되지 않았습니다."),
 
+    // 경험 연결
+    CONNECTION_NOT_FOUND(HttpStatus.NOT_FOUND, "연결 결과를 찾을 수 없습니다."),
+    INVALID_BOOK_COUNT(HttpStatus.BAD_REQUEST, "서로 다른 책을 2~3권 선택해주세요."),
+    BOOK_NOT_ELIGIBLE(HttpStatus.UNPROCESSABLE_CONTENT, "활동 속지의 T·A·R이 각각 20자 이상인 책만 연결할 수 있습니다."),
+    INSUFFICIENT_EVIDENCE(HttpStatus.UNPROCESSABLE_CONTENT, "서로 다른 두 경험에서 근거를 찾지 못했습니다."),
+    AI_GENERATION_FAILED(HttpStatus.BAD_GATEWAY, "문장을 만들지 못했습니다. 잠시 후 다시 시도해주세요."),
+    ALREADY_SAVED(HttpStatus.CONFLICT, "이미 저장한 문장입니다."),
+    INVALID_SENTENCE(HttpStatus.BAD_REQUEST, "문장은 1~300자로 입력해주세요."),
+
     // 명세에 없는 프레임워크 상황용 (B와 확인 필요)
     RESOURCE_NOT_FOUND(HttpStatus.NOT_FOUND, "요청한 주소를 찾을 수 없습니다."),
     METHOD_NOT_ALLOWED(HttpStatus.METHOD_NOT_ALLOWED, "지원하지 않는 요청 방식입니다.");
