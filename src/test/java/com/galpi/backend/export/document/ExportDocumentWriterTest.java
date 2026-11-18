@@ -1,6 +1,5 @@
 package com.galpi.backend.export.document;
 
-import com.galpi.backend.export.document.*;
 import com.galpi.backend.export.document.ExportContent.ExportPage;
 import com.galpi.backend.export.document.ExportContent.Field;
 import org.junit.jupiter.api.Test;
