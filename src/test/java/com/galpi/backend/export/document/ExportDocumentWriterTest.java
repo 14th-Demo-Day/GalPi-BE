@@ -1,4 +1,4 @@
-package com.galpi.backend.document;
+package com.galpi.backend.export.document;
 
 import com.galpi.backend.export.document.*;
 import com.galpi.backend.export.document.ExportContent.ExportPage;
