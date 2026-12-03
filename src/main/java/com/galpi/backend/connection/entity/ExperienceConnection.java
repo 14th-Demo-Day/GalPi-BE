@@ -80,13 +80,10 @@ public class ExperienceConnection {
         if (isSaved()) {
             throw new BusinessException(ErrorCode.ALREADY_SAVED);
         }
-        String value = sentence == null ? suggestedSentence : sentence.strip();
-        if (value.isEmpty() || value.codePointCount(0, value.length()) > SENTENCE_MAX_LENGTH) {
-            throw new BusinessException(ErrorCode.INVALID_SENTENCE);
-        }
-        this.finalSentence = value;
+        this.finalSentence = validSentence(sentence == null ? suggestedSentence : sentence);
         this.savedAt = now;
     }
+
 
     public boolean isSaved() {
         return savedAt != null;
@@ -94,5 +91,25 @@ public class ExperienceConnection {
 
     public boolean isOwnedBy(Long userId) {
         return user.getId().equals(userId);
+    }
+
+    /**
+     * 3.3.3 저장한 문장 수정. 문장만 바꾸고 근거·저장 날짜는 그대로 둔다 (목록 순서 유지).
+     *
+     * @throws BusinessException 저장 전이면 409 CONNECTION_NOT_SAVED, 빈 문장이거나 너무 길면 400 INVALID_SENTENCE
+     */
+    public void editFinalSentence(String sentence) {
+        if (!isSaved()) {
+            throw new BusinessException(ErrorCode.CONNECTION_NOT_SAVED);
+        }
+        this.finalSentence = validSentence(sentence);
+    }
+
+    private static String validSentence(String sentence) {
+        String value = sentence == null ? "" : sentence.strip();
+        if (value.isEmpty() || value.codePointCount(0, value.length()) > SENTENCE_MAX_LENGTH) {
+            throw new BusinessException(ErrorCode.INVALID_SENTENCE);
+        }
+        return value;
     }
 }

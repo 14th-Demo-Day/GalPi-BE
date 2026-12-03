@@ -54,6 +54,7 @@ public enum ErrorCode {
     AI_GENERATION_FAILED(HttpStatus.BAD_GATEWAY, "문장을 만들지 못했습니다. 잠시 후 다시 시도해주세요."),
     ALREADY_SAVED(HttpStatus.CONFLICT, "이미 저장한 문장입니다."),
     INVALID_SENTENCE(HttpStatus.BAD_REQUEST, "문장은 1~300자로 입력해주세요."),
+    CONNECTION_NOT_SAVED(HttpStatus.CONFLICT, "저장한 문장만 수정할 수 있습니다."),
 
     // 명세에 없는 프레임워크 상황용 (B와 확인 필요)
     RESOURCE_NOT_FOUND(HttpStatus.NOT_FOUND, "요청한 주소를 찾을 수 없습니다."),
