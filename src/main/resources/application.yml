@@ -27,3 +27,8 @@ galpi:
     access-token-expiration: 24h
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173}
+  ai:
+    # 키는 코드·git에 넣지 않고 환경변수로만 받는다 (비어 있으면 문장 생성이 AI_GENERATION_FAILED)
+    api-key: ${ANTHROPIC_API_KEY:}
+    model: ${GALPI_AI_MODEL:claude-opus-5-5}
+    timeout: 60s
